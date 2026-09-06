@@ -6,4 +6,5 @@ node_modules
 # local environment variables
 .env
 
-.next
+.next/
+/next/
