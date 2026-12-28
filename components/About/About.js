@@ -1,48 +1,46 @@
 import React from 'react';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
-import { useTranslation } from 'next-i18next';
-import { useText, useTextAlign } from 'theme/common';
-import AboutImage from '../../public/images/banner.jpg';
-import TitleDeco from '../Title/WithDecoration';
-import useStyles from './about-style';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
 import useTitle from '../Title/title-style';
-import Counter from '../Counter';
+
+const points = [
+  {
+    title: 'One team, idea to launch',
+    desc: 'Design, development and marketing sit side by side, so your product and the way you promote it can be planned together.',
+  }, {
+    title: 'Built around your business',
+    desc: 'We start with your goals and users, then choose the approach and technology that fit them.',
+  }, {
+    title: 'Flexible by design',
+    desc: 'Begin with a single service or a first version of your product, and add more as your needs grow.',
+  },
+];
 
 function About() {
-  const { classes: text } = useText();
-  const { classes: align } = useTextAlign();
-
-  // Media Query
-  const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
-
-  // Translation function
-  const { t } = useTranslation('common');
-
-  const { classes, cx } = useStyles();
   const { classes: title } = useTitle();
+
   return (
-    <div className={classes.root}>
-      <Container fixed>
-        <Grid container spacing={isDesktop ? 6 : 2}>
-          <Grid item md={5} xs={12}>
-            <div className={align.textCenter}>
-              <TitleDeco bg={AboutImage} text={t('agency-landing.about_title')} />
-            </div>
+    <Container sx={{ position: 'relative', zIndex: 10 }}>
+      <Typography variant="h4" align="center" className={title.primary}>
+        About Us
+      </Typography>
+      <Typography variant="h6" component="p" align="center" color="textSecondary" sx={{ maxWidth: 760, mx: 'auto', mb: 6 }}>
+        Stem Solutions Limited is a digital agency offering web and mobile development,
+        design, custom software, SEO and marketing for businesses and startups.
+      </Typography>
+      <Grid container spacing={3}>
+        {points.map(item => (
+          <Grid item xs={12} md={4} key={item.title}>
+            <Paper sx={{ p: 3, height: '100%', borderRadius: 3 }}>
+              <Typography variant="h6" gutterBottom>{item.title}</Typography>
+              <Typography color="textSecondary">{item.desc}</Typography>
+            </Paper>
           </Grid>
-          <Grid item md={7} xs={12}>
-            <Typography className={cx(title.default, text.subtitle)} variant="h4">
-              {t('agency-landing.about_subtitle')}
-            </Typography>
-            <Counter />
-          </Grid>
-        </Grid>
-      </Container>
-    </div>
+        ))}
+      </Grid>
+    </Container>
   );
 }
 

@@ -1,8 +1,8 @@
 const menu = [
   'about',
   'services',
-  'our-expertise',
-  'case-studies',
+  'process',
+  'faq',
 ];
 
 export default menu;

@@ -11,7 +11,6 @@ import Scrollspy from 'react-scrollspy';
 import { useTranslation } from 'next-i18next';
 import Settings from './Settings';
 import MobileMenu from './MobileMenu';
-import logo from 'public/images/agency-logo.svg';
 import brand from 'public/text/brand';
 import Link from '../Link';
 import routeLink from 'public/text/link';
@@ -66,12 +65,7 @@ function Header(props) {
     invert,
   } = props;
  
-  const [menuList] = useState([
-    createData(navMenu[0], '#' + navMenu[0], 200),
-    createData(navMenu[1], '#' + navMenu[1], 200),
-    createData(navMenu[2], '#' + navMenu[2], 200),
-    createData(navMenu[3], '#' + navMenu[3], 200),
-  ]);
+  const [menuList] = useState(() => navMenu.map(item => createData(item, '#' + item, 200)));
   const [openDrawer, setOpenDrawer] = useState(false);
   const handleOpenDrawer = () => {
     setOpenDrawer(!openDrawer);
@@ -107,12 +101,12 @@ function Header(props) {
               <div className={classes.logo}>
                 {invert ? (
                   <Link href={routeLink.agency.home}>
-                    <img src={logo} alt="logo" />
+                    <img src="/images/logo.svg" alt="" />
                     {brand.agency.name}
                   </Link>
                 ) : (
                   <AnchorLink href="#home">
-                    <img src={logo} alt="logo" />
+                    <img src="/images/logo.svg" alt="" />
                     {brand.agency.name}
                   </AnchorLink>
                 )}

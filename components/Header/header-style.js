@@ -135,8 +135,8 @@ const headerStyles = makeStyles({ uniqId: 'header' })((theme, _params, classes) 
       color: theme.palette.text.primary,
       alignItems: 'center',
       fontWeight: 500,
-      [theme.breakpoints.down('md')]: {
-        color: theme.palette.common.white
+      [theme.breakpoints.down('sm')]: {
+        fontSize: 17,
       }
     },
     '& img': {
@@ -197,7 +197,7 @@ const headerStyles = makeStyles({ uniqId: 'header' })((theme, _params, classes) 
         position: 'relative',
         display: 'inline-block',
         '& a': {
-          color: theme.palette.common.white,
+          color: theme.palette.text.primary,
           marginTop: theme.spacing(0.5),
           textTransform: 'capitalize',
           fontSize: 18,
@@ -210,7 +210,7 @@ const headerStyles = makeStyles({ uniqId: 'header' })((theme, _params, classes) 
           minWidth: 0,
           '&:after': {
             content: '""',
-            borderBottom: '3px solid #fff',
+            borderBottom: `3px solid ${theme.palette.primary.main}`,
             width: '0%',
             position: 'absolute',
             bottom: 0,
@@ -222,15 +222,15 @@ const headerStyles = makeStyles({ uniqId: 'header' })((theme, _params, classes) 
             '&:after': {
               width: '60%',
               left: 8,
-              borderBottomColor: theme.palette.primary.light
+              borderBottomColor: theme.palette.primary.main
             }
           }
         },
         '&[class="active"]': {
           '& a': {
-            color: theme.palette.primary.light,
+            color: theme.palette.primary.main,
             '&:after': {
-              borderBottomColor: theme.palette.primary.light,
+              borderBottomColor: theme.palette.primary.main,
               width: '60%',
               left: 8,
             },
@@ -260,7 +260,7 @@ const headerStyles = makeStyles({ uniqId: 'header' })((theme, _params, classes) 
     [`& .${classes.icon}`]: {
       fontSize: 32,
       transition: 'all 0.3s ease',
-      color: theme.palette.common.white,
+      color: theme.palette.text.secondary,
       [`&.${classes.invert}`]: {
         color: theme.palette.text.primary
       }
@@ -284,9 +284,9 @@ const headerStyles = makeStyles({ uniqId: 'header' })((theme, _params, classes) 
   mobileMenu: {
     margin: theme.spacing(0, 1),
     [`& .${classes.bar}`]: {
-      backgroundColor: theme.palette.common.white,
+      backgroundColor: theme.palette.text.secondary,
       '&:after, &:before': {
-        backgroundColor: theme.palette.common.white
+        backgroundColor: theme.palette.text.secondary
       },
     },
     '&[class*="is-active"]': {

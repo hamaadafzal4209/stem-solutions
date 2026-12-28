@@ -1,8 +1,6 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { useTheme } from '@mui/material/styles';
 import { makeStyles } from 'tss-react/mui';
-import useMediaQuery from '@mui/material/useMediaQuery';
 import Head from 'next/head';
 import CssBaseline from '@mui/material/CssBaseline';
 // Use this below for Server Side Render/Translation (SSR)
@@ -15,12 +13,9 @@ import VideoBanner from 'components/VideoBanner';
 import SquareParallax from 'components/Parallax/Square';
 import About from 'components/About';
 import Services from 'components/Services';
-import Testimonials from 'components/Testimonials';
-import CaseStudies from 'components/CaseStudies';
+import Process from 'components/Process';
+import Faq from 'components/Faq';
 import CallAction from 'components/CallAction';
-import MapAddress from 'components/MapAddress';
-import PageNav from 'components/PageNav';
-import Notification from 'components/Notification';
 
 const sectionMargin = margin => (margin * 20);
 const useStyles = makeStyles({ uniqId: 'home' })(theme => ({
@@ -67,16 +62,13 @@ const useStyles = makeStyles({ uniqId: 'home' })(theme => ({
 
 function Landing(props) {
   const { classes } = useStyles();
-  const theme = useTheme();
-  const isTablet = useMediaQuery(theme.breakpoints.down('lg'));
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { onToggleDark, onToggleDir } = props;
 
   return (
     <React.Fragment>
       <Head>
         <title>
-          {brand.agency.name + ' - Home Page'}
+          {brand.agency.name}
         </title>
       </Head>
       <CssBaseline />
@@ -96,25 +88,16 @@ function Landing(props) {
             <section className={classes.spaceTop} id="services">
               <Services />
             </section>
-            <section className={isMobile ? classes.spaceTopShort : classes.spaceTop} id="testimonials">
-              <Testimonials />
+            <section className={classes.spaceTop} id="process">
+              <Process />
             </section>
-            <section id="case-studies">
-              <CaseStudies />
+            <section className={classes.spaceTop} id="faq">
+              <Faq />
             </section>
             <section className={classes.spaceTopShort} id="call-to-action">
               <CallAction />
             </section>
-            <section className={classes.spaceTopShort} id="address">
-              <MapAddress />
-            </section>
           </main>
-          {!isTablet && (
-            <PageNav />
-          )}
-          {!isTablet && (
-            <Notification />
-          )}
         </Fragment>
       </MainContainer>
     </React.Fragment>

@@ -48,12 +48,11 @@ const footerStyles = makeStyles({ uniqId: 'footer' })((theme, _params, classes) 
       padding: theme.spacing(0, 3)
     },
     '& img': {
-      filter: 'grayscale(1) contrast(0.5) brightness(1.5)',
       width: 48,
       marginRight: theme.spacing(),
     },
     '& h6': {
-      color: theme.palette.text.disabled,
+      color: theme.palette.text.primary,
     }
   },
   footerDesc: {

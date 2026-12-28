@@ -1,8 +1,6 @@
 import { makeStyles } from 'tss-react/mui';
 
 const useStyles = makeStyles({ uniqId: 'banner' })((theme, _params, classes) => ({
-  decoTop: {},
-  decoBottom: {},
   heroContent: {
     position: 'relative',
     '& > div': {
@@ -33,13 +31,15 @@ const useStyles = makeStyles({ uniqId: 'banner' })((theme, _params, classes) => 
       maxWidth: 640,
       margin: '0 auto',
       textAlign: 'center',
-      color: theme.palette.common.white,
     }
   },
   title: {
     fontSize: 24,
     fontWeight: 800,
     width: '80%',
+    [theme.breakpoints.down('md')]: {
+      width: '100%',
+    },
     marginTop: theme.spacing(15),
     marginBottom: theme.spacing(3),
     [theme.breakpoints.down('sm')]: {
@@ -71,121 +71,11 @@ const useStyles = makeStyles({ uniqId: 'banner' })((theme, _params, classes) => 
   button: {
     minWidth: 200,
     height: 48,
-    [theme.breakpoints.down('md')]: {
-      color: theme.palette.secondary.light,
-      borderColor: theme.palette.secondary.light,
-    }
   },
   icon: {
     marginLeft: theme.spacing(),
     transform: theme.direction === 'rtl' ? 'transform: rotate(180deg)' : 'none'
   },
-  mobileCover: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    margin: 0,
-    height: '40rem',
-    background: theme.palette.common.white,
-    '& img': {
-      minWidth: '100%',
-      height: '40rem',
-      // opacity: 0.5
-    }
-  },
-  videoWrap: {
-    position: 'relative',
-    [theme.breakpoints.down('sm')]: {
-      display: 'none',
-    },
-  },
-  videoFigure: {
-    borderRadius: 80,
-    opacity: 0.8,
-    background: theme.palette.primary.main,
-    overflow: 'hidden',
-    position: 'absolute',
-    width: 1040,
-    height: 840,
-
-    boxShadow: `-30px 20px 0px 0px ${theme.palette.primary.main}`,
-    [theme.breakpoints.up('sm')]: {
-      top: -1005,
-      left: -110,
-      transform: theme.direction === 'rtl' ? 'rotate(75deg)' : 'rotate(-75deg)',
-    },
-    [theme.breakpoints.up('md')]: {
-      transform: theme.direction === 'rtl' ? 'rotate(45deg)' : 'rotate(-45deg)',
-      width: 1200,
-      top: -660,
-      left: -200,
-    }
-  },
-  video: {},
-  overlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    background: theme.palette.common.white,
-    opacity: 0.8,
-    width: '100%',
-    height: '100%',
-    zIndex: 10
-  },
-  innerFigure: {
-    background: theme.palette.common.black,
-    width: '100%',
-    height: '100%',
-    position: 'relative',
-    [theme.breakpoints.up('sm')]: {
-      top: -60,
-      left: 400,
-      transform: theme.direction === 'rtl' ? 'rotate(-75deg)' : 'rotate(75deg)',
-      transformOrigin: 'top left',
-    },
-    [theme.breakpoints.up('md')]: {
-      transform: theme.direction === 'rtl' ? 'rotate(-45deg)' : 'rotate(45deg)',
-      left: 130
-    },
-    '& img': {
-      display: 'block',
-      width: '100%',
-      zIndex: 2,
-      position: 'relative'
-    },
-    [`& .${classes.video}`]: {
-      display: 'block',
-      width: '100%',
-      top: 0,
-      position: 'fixed',
-      left: 30,
-      '& iframe': {
-        width: '100%'
-      }
-    },
-    '&:hover': {
-      [`& .${classes.btnPlay}`]: {
-        opacity: 1
-      }
-    }
-  },
-  btnPlay: {
-    position: 'absolute',
-    top: '46%',
-    left: '46%',
-    zIndex: 20,
-    width: 80,
-    height: 80,
-    opacity: 0,
-    transition: 'opacity 0.5s ease',
-    background: '#FFF !important',
-    boxShadow: theme.shadows[3],
-    '& svg': {
-      width: 50,
-      height: 50,
-      fill: theme.palette.primary.main
-    }
-  }
 }));
 
 // TODO jss-to-tss-react codemod: usages of this hook outside of this file will not be converted.

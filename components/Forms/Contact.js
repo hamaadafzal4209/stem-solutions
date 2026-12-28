@@ -12,7 +12,7 @@ import { ValidatorForm, TextValidator } from 'react-material-ui-form-validator';
 import { useTranslation } from 'next-i18next';
 import routeLink from 'public/text/link';
 import { useText } from 'theme/common';
-import logo from '~public/images/agency-logo.svg';
+import brand from 'public/text/brand';
 import Link from '../Link';
 import Checkbox from './Checkbox';
 import useStyles from './form-style';
@@ -69,12 +69,13 @@ function Contact() {
         ContentProps={{
           'aria-describedby': 'message-id',
         }}
-        message={<span id="message-id">Message Sent</span>}
+        message={<span id="message-id">This form is not active yet. Your message was not sent.</span>}
       />
       {!isDesktop && (
         <div className={cx(classes.logo, classes.logoHeader)}>
           <a href={curLang + routeLink.agency.home}>
-            <img src={logo} alt="logo" />
+            <img src="/images/logo.svg" alt="" />
+            <span>{brand.agency.name}</span>
           </a>
         </div>
       )}
@@ -93,6 +94,18 @@ function Contact() {
         <Typography className={cx(classes.desc, text.subtitle2)}>
           {t('contact_subtitle')}
         </Typography>
+        <Grid container spacing={3} sx={{ mt: 1, textAlign: 'center' }}>
+          {[
+            ['Your goal', 'What do you want to build or improve?'],
+            ['Your users', 'Who is it for, and what should they be able to do?'],
+            ['Your plan', 'Any target dates or budget range you have in mind.'],
+          ].map(([heading, hint]) => (
+            <Grid item xs={12} sm={4} key={heading}>
+              <Typography variant="h6">{heading}</Typography>
+              <Typography variant="body2" color="textSecondary">{hint}</Typography>
+            </Grid>
+          ))}
+        </Grid>
         <div className={classes.form}>
           <ValidatorForm
             onSubmit={handleSubmit}
